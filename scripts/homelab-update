@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+HOMELAB_DIR="$HOME/homelab"
+COMPOSE_DIR="$HOMELAB_DIR/compose"
+
+echo
+echo "Homelab update"
+echo "=============="
+echo
+
+read -r -p "Pull and update all Compose stacks? [y/N] " answer
+
+if [[ ! "$answer" =~ ^[Yy]$ ]]; then
+    echo "Update cancelled."
+    exit 0
+fi
+
+for stack_dir in "$COMPOSE_DIR"/*; do
+    compose_file="$stack_dir/compose.yaml"
+
+    if [[ ! -f "$compose_file" ]]; then
+        continue
+    fi
+
+    stack_name="$(basename "$stack_dir")"
+
+    echo
+    echo "Updating: $stack_name"
+    echo "------------------------------"
+
+    (
+        cd "$stack_dir"
+        docker compose pull
+        docker compose up -d --remove-orphans
+    )
+done
+
+echo
+echo "Removing unused image layers..."
+docker image prune -f
+
+echo
+echo "Update complete."
+docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"

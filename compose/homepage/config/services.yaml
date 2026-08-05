@@ -1,0 +1,37 @@
+- Infrastructure:
+    - Proxmox:
+        href: https://proxmox.home.arpa:8006
+        description: Hypervisor
+
+    - Portainer:
+        href: https://portainer.flimsyllama.com
+        description: Docker Management
+
+    - Nginx Proxy Manager:
+        href: https://npm.flimsyllama.com
+        description: Reverse Proxy
+
+- Applications:
+    - Homepage:
+        href: https://home.flimsyllama.com
+        description: Homelab Dashboard
+
+    - Uptime Kuma:
+        href: https://uptime.flimsyllama.com
+        description: Service Monitoring
+
+    - whoami:
+        href: https://whoami.flimsyllama.com
+        description: HTTP Testing
+
+    - Dozzle:
+        href: https://logs.flimsyllama.com
+        description: Live Container Logs
+
+    - Prometheus:
+        href: https://metrics.flimsyllama.com
+        description: Metrics Collection
+
+    - Grafana:
+        href: https://grafana.flimsyllama.com
+        description: Dashboards & Metrics

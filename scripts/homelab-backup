@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+HOMELAB_USER="flimsyllama"
+HOMELAB_HOME="/home/flimsyllama"
+HOMELAB_DIR="$HOMELAB_HOME/homelab"
+BACKUP_ROOT="$HOMELAB_DIR/backups"
+TIMESTAMP="$(date +'%Y-%m-%d_%H-%M-%S')"
+BACKUP_DIR="$BACKUP_ROOT/$TIMESTAMP"
+ARCHIVE="$BACKUP_ROOT/homelab-$TIMESTAMP.tar.gz"
+RETENTION_COUNT=7
+
+VOLUMES=(
+    "grafana_grafana-data"
+    "prometheus_prometheus-data"
+    "uptime-kuma_uptime-kuma-data"
+)
+
+cleanup() {
+    rm -rf "$BACKUP_DIR"
+}
+
+trap cleanup ERR
+
+echo
+echo "Homelab backup"
+echo "=============="
+echo
+echo "Destination: $ARCHIVE"
+
+mkdir -p "$BACKUP_DIR/volumes"
+
+echo
+echo "Backing up repository files and bind-mounted data..."
+
+tar \
+    --exclude="$HOMELAB_DIR/backups" \
+    --exclude="$HOMELAB_DIR/compose/homepage/config/logs" \
+    -czf "$BACKUP_DIR/homelab-files.tar.gz" \
+    -C "$HOMELAB_HOME" \
+    homelab/README.md \
+    homelab/apps \
+    homelab/compose \
+    homelab/data \
+    homelab/docs \
+    homelab/scripts
+
+for volume in "${VOLUMES[@]}"; do
+    echo "Backing up Docker volume: $volume"
+
+    if ! docker volume inspect "$volume" >/dev/null 2>&1; then
+        echo "Warning: volume '$volume' does not exist; skipping."
+        continue
+    fi
+
+    docker run --rm \
+        -v "$volume:/source:ro" \
+        -v "$BACKUP_DIR/volumes:/backup" \
+        alpine:latest \
+        tar -czf "/backup/$volume.tar.gz" -C /source .
+done
+
+echo
+echo "Creating final archive..."
+
+tar -czf "$ARCHIVE" -C "$BACKUP_DIR" .
+chown "$HOMELAB_USER:$HOMELAB_USER" "$ARCHIVE"
+
+rm -rf "$BACKUP_DIR"
+
+echo
+echo "Applying retention policy: keeping newest $RETENTION_COUNT backups..."
+
+find "$BACKUP_ROOT" \
+    -maxdepth 1 \
+    -type f \
+    -name 'homelab-*.tar.gz' \
+    -printf '%T@ %p\n' |
+    sort -rn |
+    tail -n "+$((RETENTION_COUNT + 1))" |
+    cut -d' ' -f2- |
+    while IFS= read -r old_backup; do
+        [[ -n "$old_backup" ]] || continue
+        echo "Removing old backup: $(basename "$old_backup")"
+        rm -f "$old_backup"
+    done
+
+echo
+echo "Backup complete:"
+ls -lh "$ARCHIVE"
+
+echo
+echo "Current backups:"
+ls -lh "$BACKUP_ROOT"/homelab-*.tar.gz

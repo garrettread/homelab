@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+set -u
+
+echo
+echo "Homelab container status"
+echo "========================"
+echo
+
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Networks}}"
+
+echo
+echo "Compose projects"
+echo "================"
+echo
+
+docker compose ls

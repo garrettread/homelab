@@ -1,0 +1,21 @@
+services:
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+    environment:
+      - GF_SERVER_ROOT_URL=https://grafana.flimsyllama.com
+
+    networks:
+      - proxy
+
+volumes:
+  grafana-data:
+
+networks:
+  proxy:
+    external: true

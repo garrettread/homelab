@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+COMPOSE_DIR="$HOME/homelab/compose"
+
+usage() {
+    echo "Usage:"
+    echo "  homelab-restart <stack>"
+    echo "  homelab-restart all"
+    echo
+    echo "Available stacks:"
+    find "$COMPOSE_DIR" -mindepth 1 -maxdepth 1 -type d \
+        -exec basename {} \; | sort
+}
+
+if [[ $# -ne 1 ]]; then
+    usage
+    exit 1
+fi
+
+target="$1"
+
+if [[ "$target" == "all" ]]; then
+    echo "Restarting all Homelab stacks..."
+
+    for stack_dir in "$COMPOSE_DIR"/*; do
+        [[ -f "$stack_dir/compose.yaml" ]] || continue
+
+        stack_name="$(basename "$stack_dir")"
+        echo
+        echo "Restarting: $stack_name"
+
+        (
+            cd "$stack_dir"
+            docker compose restart
+        )
+    done
+
+    echo
+    echo "All stacks restarted."
+    exit 0
+fi
+
+stack_dir="$COMPOSE_DIR/$target"
+
+if [[ ! -f "$stack_dir/compose.yaml" ]]; then
+    echo "Error: stack '$target' does not exist."
+    echo
+    usage
+    exit 1
+fi
+
+echo "Restarting: $target"
+
+cd "$stack_dir"
+docker compose restart
+
+echo
+echo "$target restarted successfully."
