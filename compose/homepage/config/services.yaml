@@ -1,37 +1,64 @@
+---
 - Infrastructure:
+    - Homepage:
+        icon: homepage.png
+        href: https://home.flimsyllama.com
+        description: Homelab Dashboard
+        server: my-docker
+        container: homepage
+
     - Proxmox:
-        href: https://proxmox.home.arpa:8006
+        icon: proxmox.png
+        href: https://proxmox.flimsyllama.com
         description: Hypervisor
 
     - Portainer:
+        icon: portainer.png
         href: https://portainer.flimsyllama.com
         description: Docker Management
+        server: my-docker
+        container: portainer
 
     - Nginx Proxy Manager:
+        icon: nginx-proxy-manager.png
         href: https://npm.flimsyllama.com
         description: Reverse Proxy
+        server: my-docker
+        container: nginx-proxy-manager
 
-- Applications:
-    - Homepage:
-        href: https://home.flimsyllama.com
-        description: Homelab Dashboard
-
-    - Uptime Kuma:
-        href: https://uptime.flimsyllama.com
-        description: Service Monitoring
-
-    - whoami:
-        href: https://whoami.flimsyllama.com
-        description: HTTP Testing
-
-    - Dozzle:
-        href: https://logs.flimsyllama.com
-        description: Live Container Logs
-
-    - Prometheus:
-        href: https://metrics.flimsyllama.com
-        description: Metrics Collection
-
+- Monitoring:
     - Grafana:
+        icon: grafana.png
         href: https://grafana.flimsyllama.com
         description: Dashboards & Metrics
+        server: my-docker
+        container: grafana
+
+    - Prometheus:
+        icon: prometheus.png
+        href: https://metrics.flimsyllama.com
+        description: Metrics Collection
+        server: my-docker
+        container: prometheus
+
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: https://uptime.flimsyllama.com
+        description: Service Monitoring
+        server: my-docker
+        container: uptime-kuma
+
+    - Dozzle:
+        icon: dozzle.png
+        href: https://logs.flimsyllama.com
+        description: Live Container Logs
+        server: my-docker
+        container: dozzle
+
+- Labs:
+    - Whoami:
+        icon: mdi-fingerprint
+        href: https://whoami.flimsyllama.com
+        description: HTTP Testing
+        server: my-docker
+        container: whoami

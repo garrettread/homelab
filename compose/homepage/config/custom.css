@@ -1,0 +1,227 @@
+:root {
+  --llama-bg: #11120f;
+  --llama-bg-deep: #0c0d0b;
+  --llama-card: rgba(24, 24, 19, 0.82);
+  --llama-card-hover: rgba(35, 34, 25, 0.92);
+  --llama-border: rgba(174, 154, 91, 0.18);
+  --llama-border-hover: rgba(194, 167, 83, 0.48);
+  --llama-text: #eee8d8;
+  --llama-muted: #aaa38f;
+  --llama-olive: #9aaa63;
+  --llama-gold: #d09a4e;
+}
+
+/* Top mountain hero with a smooth fade into the dashboard color */
+html {
+  min-height: 100%;
+  background-color: var(--llama-bg-deep) !important;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(12, 13, 11, 0.05) 0px,
+      rgba(12, 13, 11, 0.14) 150px,
+      rgba(12, 13, 11, 0.40) 300px,
+      rgba(12, 13, 11, 0.76) 450px,
+      var(--llama-bg-deep) 620px
+    ),
+    url("/images/mountains.png");
+
+  background-repeat:
+    no-repeat,
+    no-repeat;
+
+  background-position:
+    center top,
+    center top;
+
+  background-size:
+    100% 650px,
+    cover;
+
+  background-attachment:
+    scroll,
+    scroll;
+}
+
+body {
+  min-height: 100%;
+  position: relative;
+  color: var(--llama-text);
+  background: transparent !important;
+}
+
+/* Homepage can add opaque wrappers, so force them transparent */
+#page_container,
+#page_container > div,
+main {
+  background-color: transparent !important;
+}
+
+/* Slightly warmer global text */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--llama-text) !important;
+  letter-spacing: -0.02em;
+}
+
+/* Group headings */
+.services-group > h2,
+.bookmarks-group > h2 {
+  color: var(--llama-olive) !important;
+  font-weight: 600;
+}
+
+/* Service and bookmark cards */
+.service-card,
+.bookmark-card {
+  background: var(--llama-card) !important;
+  border: 1px solid var(--llama-border) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.service-card:hover,
+.bookmark-card:hover {
+  background: var(--llama-card-hover) !important;
+  border-color: var(--llama-border-hover) !important;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(175, 145, 61, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Premium service card accent */
+.service-card {
+  overflow: hidden;
+  position: relative;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    #9aaa63,
+    #d09a4e
+  );
+  transition: opacity 160ms ease;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* Card descriptions */
+.service-card p,
+.bookmark-card p {
+  color: var(--llama-muted) !important;
+}
+
+/* Search field */
+input[type="text"],
+input[type="search"] {
+  background: rgba(15, 15, 12, 0.72) !important;
+  border-color: var(--llama-border) !important;
+  border-radius: 10px !important;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus {
+  border-color: var(--llama-gold) !important;
+  box-shadow: 0 0 0 2px rgba(208, 154, 78, 0.16) !important;
+}
+
+/* Resource widget accents */
+.information-widget-resource {
+  background: rgba(18, 18, 14, 0.54);
+  border-radius: 10px;
+}
+
+/* Links */
+a {
+  transition: color 150ms ease;
+}
+
+a:hover {
+  color: var(--llama-gold);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0e0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #494536;
+  border-radius: 999px;
+  border: 2px solid #0d0e0c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6a6145;
+}
+
+/* Branded header */
+.llama-brand {
+  width: min(1420px, calc(100% - 3rem));
+  margin: 1.4rem auto 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  position: relative;
+  z-index: 5;
+  color: #eee8d8;
+}
+
+.llama-brand-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: #9aaa63;
+  text-shadow:
+    -9px 8px 0 rgba(208, 154, 78, 0.55),
+    9px 9px 0 rgba(91, 111, 62, 0.45);
+}
+
+.llama-brand-title {
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.llama-brand-subtitle {
+  margin-top: 0.1rem;
+  color: #aaa38f;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+/* Alternate group accent colors */
+.services-group:nth-of-type(1) > h2 {
+  color: #9aaa63 !important;
+}
+
+.services-group:nth-of-type(2) > h2 {
+  color: #d09a4e !important;
+}
+
+.services-group:nth-of-type(3) > h2 {
+  color: #a4b66d !important;
+}

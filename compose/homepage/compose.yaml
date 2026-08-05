@@ -8,6 +8,7 @@ services:
     volumes:
       - ./config:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./config/images:/app/public/images:ro
     networks:
       - proxy
 

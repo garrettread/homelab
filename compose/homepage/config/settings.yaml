@@ -1,7 +1,38 @@
 ---
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/settings/
+title: FLIMSYLLAMA HOMELAB
 
-providers:
-  openweathermap: openweathermapapikey
-  weatherapi: weatherapiapikey
+
+theme: dark
+color: stone
+
+headerStyle: clean
+hideVersion: true
+statusStyle: dot
+
+cardBlur: sm
+
+maxGroupColumns: 3
+
+layout:
+  Infrastructure:
+    style: column
+    icon: mdi-server-network
+  Monitoring:
+    style: column
+    icon: mdi-pulse
+  Labs:
+    style: column
+    icon: mdi-flask-outline
+
+  Developer:
+    style: row
+    columns: 1
+    icon: mdi-code-tags
+  Social:
+    style: row
+    columns: 1
+    icon: mdi-account-outline
+  Entertainment:
+    style: row
+    columns: 1
+    icon: mdi-movie-open-outline
